@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Grant Evaluator</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:   #1a3a5c;
+      --accent:  #e67e22;
+      --green:   #1a7a4a;
+      --red:     #c0392b;
+      --orange:  #e67e22;
+      --bg:      #f0f4f8;
+      --card:    #ffffff;
+      --border:  #dce3ec;
+      --text:    #1a2535;
+      --muted:   #6b7a8d;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--brand);
+      color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.18);
+    }
+    header .logo { font-size: 28px; }
+    header h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -.3px; }
+    header p  { font-size: .85rem; opacity: .75; margin-top: 2px; }
+
+    /* ── Layout ── */
+    main { max-width: 900px; margin: 40px auto; padding: 0 20px 60px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .card h2 { font-size: 1.05rem; font-weight: 700; color: var(--brand); margin-bottom: 18px; }
+
+    /* ── Upload zone ── */
+    #drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    #drop-zone:hover, #drop-zone.drag-over {
+      border-color: var(--brand);
+      background: #f0f4f8;
+    }
+    #drop-zone .icon { font-size: 44px; margin-bottom: 12px; }
+    #drop-zone p { color: var(--muted); font-size: .92rem; }
+    #drop-zone strong { color: var(--brand); }
+    #file-input { display: none; }
+    #file-name {
+      margin-top: 14px;
+      font-size: .88rem;
+      color: var(--green);
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    /* ── Button ── */
+    #eval-btn {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, opacity .2s;
+      letter-spacing: .2px;
+    }
+    #eval-btn:hover:not(:disabled) { background: #24517a; }
+    #eval-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* ── Spinner ── */
+    #spinner {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .spin {
+      width: 48px; height: 48px;
+      border: 5px solid var(--border);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #spinner p { color: var(--muted); font-size: .9rem; }
+
+    /* ── Error ── */
+    #error-box {
+      display: none;
+      background: #fdf2f2;
+      border: 1px solid #f5c6c6;
+      color: var(--red);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: .9rem;
+      margin-top: 16px;
+    }
+
+    /* ── Results ── */
+    #results { display: none; }
+
+    /* Score header */
+    .result-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+    }
+    .startup-name { font-size: 1.5rem; font-weight: 800; color: var(--brand); }
+    .overall-score { font-size: 2.6rem; font-weight: 900; color: var(--brand); line-height: 1; }
+    .score-label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+    .rec-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: .9rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 8px;
+    }
+    .summary-text {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: #f0f4f8;
+      border-left: 4px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      font-size: .92rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    /* Chart */
+    .chart-wrap { position: relative; height: 260px; }
+
+    /* Criterion detail */
+    .criterion {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .criterion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #f8fafc;
+      cursor: pointer;
+      user-select: none;
+    }
+    .criterion-header:hover { background: #eef2f7; }
+    .criterion-name { font-weight: 600; font-size: .95rem; }
+    .criterion-score {
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 20px;
+      color: #fff;
+    }
+    .criterion-body {
+      display: none;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+    .criterion-body.open { display: block; }
+    .evidence {
+      margin-top: 8px;
+      font-style: italic;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    /* Two-col grid */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* Lists */
+    .item-list { list-style: none; }
+    .item-list li {
+      padding: 8px 0 8px 24px;
+      position: relative;
+      font-size: .9rem;
+      line-height: 1.5;
+      border-bottom: 1px solid var(--border);
+    }
+    .item-list li:last-child { border-bottom: none; }
+    .item-list li::before {
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+    .strengths li::before  { content: "✓"; color: var(--green); }
+    .red-flags li::before  { content: "!"; color: var(--red); }
+    .questions li::before  { content: "?"; color: #2471a3; }
+
+    /* Download */
+    #download-btn {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: #fff;
+      color: var(--brand);
+      border: 2px solid var(--brand);
+      border-radius: 8px;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s;
+      text-align: center;
+    }
+    #download-btn:hover { background: #f0f4f8; }
+
+    /* Weight tag */
+    .weight-tag {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-left: 8px;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎯</div>
+  <div>
+    <h1>AI Grant Evaluator</h1>
+    <p>Powered by Claude claude-opus-4-7 — structured evaluation with adaptive thinking</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Upload card -->
+  <div class="card">
+    <h2>Upload Application</h2>
+    <div id="drop-zone" onclick="document.getElementById('file-input').click()">
+      <div class="icon">📄</div>
+      <p><strong>Click to upload</strong> or drag and drop</p>
+      <p>PDF or TXT — max 20 MB</p>
+      <input type="file" id="file-input" accept=".pdf,.txt" />
+    </div>
+    <div id="file-name"></div>
+    <button id="eval-btn" disabled>Evaluate Application</button>
+    <div id="error-box"></div>
+  </div>
+
+  <!-- Spinner -->
+  <div id="spinner">
+    <div class="spin"></div>
+    <p>Claude is analysing your application — this takes about 30 seconds…</p>
+  </div>
+
+  <!-- Results -->
+  <div id="results">
+
+    <!-- Score header -->
+    <div class="card">
+      <div class="result-header">
+        <div>
+          <div class="startup-name" id="r-name"></div>
+          <div id="r-badge" class="rec-badge"></div>
+          <div class="summary-text" id="r-summary"></div>
+        </div>
+        <div style="text-align:right">
+          <div class="score-label">Overall Score</div>
+          <div class="overall-score" id="r-score"></div>
+          <div class="score-label">out of 5.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="card">
+      <h2>Criteria Scores</h2>
+      <div class="chart-wrap">
+        <canvas id="scoreChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Criterion breakdown -->
+    <div class="card">
+      <h2>Detailed Breakdown <span style="font-weight:400;color:var(--muted);font-size:.85rem">(click to expand)</span></h2>
+      <div id="criteria-list"></div>
+    </div>
+
+    <!-- Strengths + Red flags -->
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Strengths</h2>
+        <ul class="item-list strengths" id="r-strengths"></ul>
+      </div>
+      <div class="card">
+        <h2>🚩 Red Flags</h2>
+        <ul class="item-list red-flags" id="r-flags"></ul>
+      </div>
+    </div>
+
+    <!-- Key questions -->
+    <div class="card">
+      <h2>❓ Due-Diligence Questions</h2>
+      <ul class="item-list questions" id="r-questions"></ul>
+    </div>
+
+    <!-- Download -->
+    <button id="download-btn">⬇ Download Full Report (JSON)</button>
+
+  </div><!-- /results -->
+
+</main>
+
+<script>
+  // ── File handling ──────────────────────────────────────────────────────────
+  let selectedFile = null;
+  let reportData = null;
+
+  const fileInput  = document.getElementById("file-input");
+  const dropZone   = document.getElementById("drop-zone");
+  const fileLabel  = document.getElementById("file-name");
+  const evalBtn    = document.getElementById("eval-btn");
+  const errorBox   = document.getElementById("error-box");
+  const spinner    = document.getElementById("spinner");
+  const results    = document.getElementById("results");
+
+  function setFile(file) {
+    selectedFile = file;
+    fileLabel.textContent = "Selected: " + file.name;
+    evalBtn.disabled = false;
+    errorBox.style.display = "none";
+  }
+
+  fileInput.addEventListener("change", () => {
+    if (fileInput.files[0]) setFile(fileInput.files[0]);
+  });
+
+  dropZone.addEventListener("dragover", e => {
+    e.preventDefault();
+    dropZone.classList.add("drag-over");
+  });
+  dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag-over"));
+  dropZone.addEventListener("drop", e => {
+    e.preventDefault();
+    dropZone.classList.remove("drag-over");
+    if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+  });
+
+  // ── Evaluate ───────────────────────────────────────────────────────────────
+  evalBtn.addEventListener("click", async () => {
+    if (!selectedFile) return;
+
+    evalBtn.disabled = true;
+    spinner.style.display = "block";
+    results.style.display = "none";
+    errorBox.style.display = "none";
+
+    const formData = new FormData();
+    formData.append("file", selectedFile);
+
+    try {
+      const res  = await fetch("/evaluate", { method: "POST", body: formData });
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        throw new Error(data.error || "Server error");
+      }
+
+      reportData = data;
+      renderResults(data);
+    } catch (err) {
+      errorBox.textContent = "Error: " + err.message;
+      errorBox.style.display = "block";
+    } finally {
+      spinner.style.display = "none";
+      evalBtn.disabled = false;
+    }
+  });
+
+  // ── Render ─────────────────────────────────────────────────────────────────
+  const REC_COLORS = {
+    "Strong Pass":      "#1a7a4a",
+    "Pass":             "#27ae60",
+    "Conditional Pass": "#e67e22",
+    "Fail":             "#c0392b",
+    "Strong Fail":      "#7b241c",
+  };
+  const REC_EMOJI = {
+    "Strong Pass": "✅", "Pass": "✔️",
+    "Conditional Pass": "⚠️", "Fail": "❌", "Strong Fail": "🚫",
+  };
+
+  function scoreColor(s) {
+    return s >= 4 ? "#1a7a4a" : s >= 3 ? "#e67e22" : "#c0392b";
+  }
+
+  let chartInstance = null;
+
+  function renderResults(d) {
+    // Header
+    document.getElementById("r-name").textContent = d.startup_name;
+    document.getElementById("r-score").textContent = d.overall_score.toFixed(2);
+    document.getElementById("r-summary").textContent = d.summary;
+
+    const badge = document.getElementById("r-badge");
+    badge.textContent = (REC_EMOJI[d.recommendation] || "") + " " + d.recommendation;
+    badge.style.background = REC_COLORS[d.recommendation] || "#555";
+
+    // Chart
+    const labels = d.criteria_scores.map(c => c.name);
+    const scores = d.criteria_scores.map(c => c.score);
+    const colors = scores.map(scoreColor);
+
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(document.getElementById("scoreChart"), {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          data: scores,
+          backgroundColor: colors,
+          borderRadius: 5,
+          barThickness: 28,
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: {
+            min: 0, max: 5,
+            ticks: { stepSize: 1 },
+            grid: { color: "#eee" },
+          },
+          y: { grid: { display: false } }
+        }
+      }
+    });
+
+    // Criterion details
+    const list = document.getElementById("criteria-list");
+    list.innerHTML = "";
+    d.criteria_scores.forEach(c => {
+      const col = scoreColor(c.score);
+      const el = document.createElement("div");
+      el.className = "criterion";
+      el.innerHTML = `
+        <div class="criterion-header" onclick="this.nextElementSibling.classList.toggle('open')">
+          <span class="criterion-name">${c.name}<span class="weight-tag">${c.weight}% weight</span></span>
+          <span class="criterion-score" style="background:${col}">${c.score.toFixed(1)}</span>
+        </div>
+        <div class="criterion-body">
+          <div>${c.rationale}</div>
+          ${c.evidence ? `<div class="evidence">"${c.evidence}"</div>` : ""}
+        </div>`;
+      list.appendChild(el);
+    });
+
+    // Lists
+    function renderList(id, items) {
+      const ul = document.getElementById(id);
+      ul.innerHTML = items.map(t => `<li>${t}</li>`).join("");
+      if (!items.length) ul.innerHTML = "<li>None identified.</li>";
+    }
+    renderList("r-strengths", d.strengths);
+    renderList("r-flags",     d.red_flags);
+    renderList("r-questions", d.key_questions);
+
+    results.style.display = "block";
+    results.scrollIntoView({ behavior: "smooth" });
+  }
+
+  // ── Download ───────────────────────────────────────────────────────────────
+  document.getElementById("download-btn").addEventListener("click", () => {
+    if (!reportData) return;
+    const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `evaluation_${(reportData.startup_name || "report").replace(/\s+/g, "_").toLowerCase()}.json`;
+    a.click();
+  });
+</script>
+
+</body>
+</html>

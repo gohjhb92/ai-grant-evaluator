@@ -1,0 +1,95 @@
+evaluation_criteria:
+  - name: "Problem & Market Opportunity"
+    weight: 20
+    description: >
+      Clarity of the problem being solved, evidence of market need,
+      total addressable market size, and urgency of the problem.
+    scoring_guide:
+      5: "Crystal-clear problem with verified TAM >$1B, strong evidence of urgency, customer pain quantified"
+      4: "Clear problem with reasonable market size estimate and some customer validation"
+      3: "Problem defined but market sizing is vague or unsubstantiated"
+      2: "Problem is unclear or market appears too niche/limited"
+      1: "No coherent problem statement or negligible market opportunity"
+
+  - name: "Solution & Innovation"
+    weight: 20
+    description: >
+      Uniqueness of the solution, technical or business model innovation,
+      defensibility (IP, moat), and feasibility of execution.
+    scoring_guide:
+      5: "Novel, highly defensible solution with clear IP or technical moat; demo or working prototype"
+      4: "Good differentiation from competitors with some defensible advantage"
+      3: "Viable solution but limited differentiation or unclear defensibility"
+      2: "Generic approach with little innovation; easily replicated"
+      1: "Solution is unclear, technically infeasible, or completely undifferentiated"
+
+  - name: "Business Model"
+    weight: 15
+    description: >
+      Clarity of revenue model, unit economics (CAC, LTV, margins),
+      pricing strategy, and realistic path to profitability.
+    scoring_guide:
+      5: "Clear revenue model with proven unit economics; LTV/CAC > 3x; credible path to profitability"
+      4: "Solid revenue model with reasonable unit economics projections"
+      3: "Revenue model exists but unit economics are unclear or unproven"
+      2: "Monetisation strategy is vague, untested, or implausible"
+      1: "No clear business model or revenue strategy"
+
+  - name: "Traction & Validation"
+    weight: 20
+    description: >
+      Customer evidence including paying customers, revenue, letters of intent,
+      pilot results, user growth, and strategic partnerships.
+    scoring_guide:
+      5: "Strong traction: paying customers, significant ARR/MRR, or major enterprise partnerships"
+      4: "Good traction: pilots underway, signed LOIs, early revenue, or strong waitlist with engagement"
+      3: "Some validation: user interviews completed, prototype feedback, or small pilot"
+      2: "Minimal validation: idea stage with no external market evidence"
+      1: "No external validation; purely theoretical"
+
+  - name: "Team"
+    weight: 15
+    description: >
+      Founder-market fit, relevant domain expertise, prior startup experience,
+      completeness of team (technical + commercial), and advisory board.
+    scoring_guide:
+      5: "Domain experts with prior startup or industry success; complete team covering all key functions"
+      4: "Strong relevant backgrounds with minor capability gaps being addressed"
+      3: "Mixed backgrounds; some relevant experience but notable gaps"
+      2: "Limited relevant experience or significant team gaps (e.g. no technical co-founder)"
+      1: "No relevant domain experience; critical roles unfilled"
+
+  - name: "Financial Projections & Use of Funds"
+    weight: 10
+    description: >
+      Realism of financial projections, transparency of key assumptions,
+      specificity of use of grant funds, and milestone alignment.
+    scoring_guide:
+      5: "Conservative, well-reasoned 3-year projections with explicit assumptions; specific use of funds tied to measurable milestones"
+      4: "Reasonable projections with mostly transparent assumptions and clear fund allocation"
+      3: "Projections exist but assumptions are thin, overly optimistic, or fund use is generic"
+      2: "Projections seem unrealistic, lack basis, or use of funds is vague"
+      1: "No financial projections or completely implausible numbers with no fund breakdown"
+
+red_flag_triggers:
+  - "No competitive analysis or dismissive of all competitors ('no competition')"
+  - "Customer acquisition cost not addressed or ignored"
+  - "Burn rate unsustainable relative to the funding ask and timeline"
+  - "Regulatory, legal, or compliance risks not acknowledged"
+  - "Team has zero relevant domain experience for the sector"
+  - "Revenue projections lack supporting assumptions or methodology"
+  - "No clear go-to-market strategy or distribution plan"
+  - "No intellectual property, moat, or defensibility mentioned"
+  - "Sole founder building a complex technical product with no technical co-founder"
+  - "Use of grant funds not itemised or allocated to non-growth activities"
+  - "Unrealistic timeline (e.g. global rollout within 6 months)"
+  - "Addressing a problem that has already been solved at scale"
+
+scoring_scale:
+  min: 1
+  max: 5
+  recommendation_thresholds:
+    strong_pass: 4.2
+    pass: 3.5
+    conditional_pass: 2.8
+    fail: 2.0

@@ -1,0 +1,257 @@
+STARTUP GRANT APPLICATION
+Programme: TechX Incubator — Seed Grant 2025
+Submitted: April 2025
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 1 — APPLICANT INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Startup Name:     TechFlow Analytics Pte. Ltd.
+Incorporated:     January 2024 (Singapore)
+Stage:            Pre-Series A
+Funding Ask:      SGD 250,000 seed grant
+Website:          www.techflowanalytics.io (demo available)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 2 — EXECUTIVE SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TechFlow Analytics provides mid-market manufacturers with a real-time supply
+chain visibility and disruption prediction platform. We use machine learning on
+multimodal data (IoT sensors, shipping APIs, news feeds, weather) to give
+operations teams 72-hour advance warning of supply disruptions — before they
+halt production lines.
+
+Our product reduces unplanned downtime by an average of 34% based on our
+12-month pilot with Precision Parts Asia (PPA), a Tier 1 automotive supplier
+with SGD 180M in annual revenue. We are seeking SGD 250,000 to fund a 6-month
+go-to-market sprint targeting 10 additional mid-market manufacturers in
+Southeast Asia.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3 — PROBLEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Supply chain disruptions cost global manufacturers USD 1.5 trillion per year
+(McKinsey, 2023). Mid-market manufacturers (USD 50M–500M revenue) are
+disproportionately affected because:
+
+1. They lack the in-house data science teams to build predictive systems
+2. Enterprise solutions (SAP IBP, Blue Yonder) cost USD 500K+ to implement
+   and are designed for Fortune 500 procurement teams
+3. They typically receive disruption warnings reactively — only once a supplier
+   misses a shipment date, production has already stopped
+
+In a survey we conducted across 40 Southeast Asian manufacturers in Q3 2024,
+73% reported at least 3 unplanned production stoppages per year, each costing
+an average of SGD 280,000 in lost output and expedited freight. Yet 81% said
+they currently rely on manual email/phone check-ins with suppliers.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 4 — SOLUTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The TechFlow platform ingests and fuses:
+  • Supplier IoT sensor data (production rate, temperature, capacity alerts)
+  • Global shipping and port congestion APIs (AIS vessel tracking, port wait times)
+  • Macro signals (news sentiment on geopolitical events, commodity prices)
+  • Historical disruption patterns from our proprietary dataset (18 months, 6 pilots)
+
+Our Disruption Probability Score (DPS) is updated every 4 hours and delivered
+via a web dashboard and Slack/Teams alerts. Operations managers set threshold
+rules (e.g. "alert me if DPS for Supplier X exceeds 65%").
+
+DIFFERENTIATORS vs competitors (Resilinc, Elementum, FourKites):
+  • Price: Our mid-market tier is SGD 3,500/month versus USD 8,000–15,000/month
+    for enterprise-grade alternatives
+  • Setup: 2-week onboarding vs 6–9 month enterprise deployments
+  • Focus: We optimise specifically for 2–5 tier supplier networks, not the
+    100+ tier networks that enterprise tools are built for
+
+We hold one provisional patent (filed March 2024) on our multimodal sensor
+fusion algorithm. A full patent application is in progress.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 5 — MARKET OPPORTUNITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Total Addressable Market (TAM):
+  Supply chain analytics software — USD 19.3B globally by 2027 (MarketsandMarkets)
+
+Serviceable Addressable Market (SAM):
+  Mid-market manufacturers in Southeast Asia (revenue USD 50M–500M): ~4,200
+  companies. At SGD 42,000/year ARR per customer: SAM ≈ SGD 176M
+
+Serviceable Obtainable Market (SOM, Year 3):
+  With a 10-person sales team and 2-year sales cycle, we target 80 customers
+  by end of Year 3: SGD 3.4M ARR
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 6 — TRACTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pilot customers (paying, under 12-month contracts):
+  1. Precision Parts Asia — SGD 3,200/month (automotive components supplier)
+     Outcome: 34% reduction in unplanned stoppages; renewed for Year 2
+  2. SingTex Manufacturing — SGD 2,800/month (textile exporter, onboarded Q4 2024)
+     Status: Onboarding complete; first DPS alerts delivered
+
+Pipeline (signed LOIs):
+  3. MedPack Singapore — LOI signed December 2024, contract expected Q1 2025
+  4. AgroLogic Indonesia — LOI signed January 2025
+
+MRR: SGD 6,000 (2 paying customers)
+ARR run-rate: SGD 72,000
+
+User engagement: Average operations manager logs in 4.2×/week; DPS alerts
+have a 71% action rate (operations manager takes a mitigation step).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 7 — BUSINESS MODEL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pricing tiers (SaaS, annual contract):
+  Starter:    SGD 2,500/month (up to 3 tier-1 suppliers monitored)
+  Growth:     SGD 4,200/month (up to 15 suppliers)  ← current customers
+  Enterprise: SGD 8,500/month (unlimited suppliers + custom integrations)
+
+Unit economics (based on pilot data):
+  Average contract value (ACV): SGD 42,000/year
+  Customer acquisition cost (CAC): SGD 18,000 (includes 1 FTE month of
+    sales engineer time + hosting setup)
+  LTV (assuming 80% annual retention, 4-year average lifespan): SGD 134,400
+  LTV/CAC ratio: 7.5×
+  Gross margin: 72% (cloud infrastructure is the primary COGS at scale)
+  Payback period: ~5 months
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 8 — TEAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Co-founder & CEO — Aisha Tan (Full-time)
+  • 8 years in supply chain operations, most recently VP Operations at Logistics
+    Tech Singapore (acquired 2022 for USD 45M)
+  • Led the digital transformation of a 200-supplier network; understands the
+    buyer's pain firsthand
+  • MBA, INSEAD (2018)
+
+Co-founder & CTO — Marcus Lim (Full-time)
+  • Former ML lead at Sea Group; built real-time anomaly detection systems
+    processing 800M events/day
+  • 6 years in applied ML; holds 2 patents in time-series forecasting
+  • B.Eng Computer Science, NUS
+
+Head of Sales — Rajan Pillai (Full-time, hired Q3 2024)
+  • 10 years selling ERP/supply chain software to mid-market manufacturers
+    in SEA; previously at Oracle and Infor
+  • Closed SGD 6.2M in enterprise software deals in his last role
+
+Advisor: Dr. Soo Li (Non-executive)
+  • Associate Professor, NUS Business School (supply chain management)
+  • Provided academic validation of our DPS model methodology
+
+Gap noted: We do not yet have a CFO or finance lead. Rajan is managing
+customer billing; we plan to hire a Finance Manager in Month 4 of this
+grant period.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 9 — FINANCIAL PROJECTIONS (3 YEARS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Assumptions:
+  • Average contract value: SGD 42,000/year (conservative; current range is
+    SGD 33,600–SGD 50,400)
+  • New customers added per year: 8 (Year 1), 18 (Year 2), 30 (Year 3)
+  • Annual churn: 20% (based on Year 1 pilot renewal)
+  • Headcount: 5 FTE (current) → 9 FTE (Y1) → 16 FTE (Y2) → 26 FTE (Y3)
+  • Cloud infra scales at 0.12× revenue (current 0.18×; improving with scale)
+
+                     Year 1        Year 2        Year 3
+ARR (end of year):   SGD 420K      SGD 1.3M      SGD 3.4M
+MRR (end of year):   SGD 35K       SGD 108K      SGD 283K
+Gross Margin:        68%           71%           74%
+Operating expenses:  SGD 920K      SGD 1.6M      SGD 2.4M
+Net loss/profit:     (SGD 634K)    (SGD 677K)    SGD 116K
+
+Path to profitability: Q3 Year 3. Primary cost driver is sales headcount.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 10 — USE OF GRANT FUNDS (SGD 250,000)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Allocation (6-month deployment):
+
+  Sales & marketing (35%): SGD 87,500
+    • Hire 1 additional sales development representative (SDR)
+    • Attendance at Manufacturing Excellence Asia 2025 (booth + 2 delegates)
+    • Content marketing and SEO programme
+
+  Engineering (30%): SGD 75,000
+    • Build out Tier 2 supplier data connectors (expand from 3 to 12 ERP
+      integrations)
+    • Mobile app development (iOS first, targeting operations managers on the floor)
+
+  Customer success (20%): SGD 50,000
+    • Hire 1 dedicated customer success manager to reduce churn
+    • Expand onboarding programme from 2 weeks to a structured 30-60-90 day plan
+
+  Operations & overheads (15%): SGD 37,500
+    • Office lease (current WeWork arrangement)
+    • Legal (patent prosecution, customer contract templates)
+
+Milestones tied to grant:
+  Month 2: 3 new pilot contracts signed (pipeline already identified)
+  Month 4: 12 ERP integrations live; mobile app in beta
+  Month 6: 10 total paying customers; SGD 35K MRR achieved
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 11 — COMPETITIVE LANDSCAPE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Primary competitors:
+  Resilinc (US): Enterprise-focused; minimum USD 120K/year; 9-month
+    implementation; no SEA-specific data coverage
+
+  Elementum (US): Acquired by a private equity firm; shifting to large
+    enterprise only; no active SEA sales force
+
+  FourKites (US): Focused on logistics/TMS, not supplier risk prediction;
+    different buyer (logistics vs operations)
+
+Indirect competition: Manual processes (email, spreadsheets) — this is our
+  biggest competitor in reality; 81% of our target customers use this today
+
+Our sustainable advantage: Proprietary 18-month SEA disruption dataset,
+provisional patent on sensor fusion algorithm, and deeply embedded
+relationships with mid-market manufacturers who rarely churn from solutions
+that work (industrial B2B SaaS benchmarks show 85–90% retention at this
+segment).
+
+We are not aware of any SEA-specific startup directly addressing mid-market
+supply chain prediction at our price point. We have validated this through
+interviews with 40 manufacturers.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 12 — RISKS & MITIGATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Risk 1 — Slow enterprise sales cycle
+  Mitigation: Focus exclusively on mid-market (< 6-month sales cycle);
+  Rajan's existing rolodex reduces cold outreach; LOIs already in pipeline.
+
+Risk 2 — Data integration complexity
+  Mitigation: We have standardised on 3 connector types covering 80% of
+  our target market's ERP/WMS stack; engineering budget above covers expansion.
+
+Risk 3 — Regulatory / data privacy (PDPA, cross-border data)
+  Mitigation: All customer data is processed in-country (AWS Singapore for
+  SG/MY customers; AWS Jakarta for Indonesia); legal counsel reviewed
+  data processing agreements.
+
+Risk 4 — Key person dependency (CTO)
+  Mitigation: Marcus has documented all model architectures; we are hiring
+  a senior ML engineer in Month 3 as backup.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+END OF APPLICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
